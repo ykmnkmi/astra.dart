@@ -1,4 +1,5 @@
 import 'dart:io' show stderr, stdout;
+
 import 'package:logging/logging.dart' show Level, LogRecord, Logger;
 
 /// Configures and return the root [Logger].
@@ -9,11 +10,11 @@ Logger defaultLoggerFactory() {
 }
 
 void _onRecord(LogRecord record) {
-  if (record.error != null) {
-    stderr.writeln(record.error);
+  if (record.error case var error?) {
+    stderr.writeln(error);
 
-    if (record.stackTrace != null) {
-      stderr.writeln(record.stackTrace);
+    if (record.stackTrace case var stackTrace?) {
+      stderr.writeln(stackTrace);
     }
   } else {
     stdout.writeln(record.message);

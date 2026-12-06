@@ -8,5 +8,6 @@ Future<void> main() async {
 
   var signals = ProcessSignal.sigint.watch();
   await signals.first;
+  stdout.writeln(); // New line after CTRL+C
   await server.close();
 }

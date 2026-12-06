@@ -43,7 +43,7 @@ extension ServeHandlerExtension on FutureOr<Handler> {
       return await this;
     }
 
-    return handlerFactory.serve(
+    return await handlerFactory.serve(
       address,
       port,
       securityContextFactory: securityContextFactory,
@@ -236,7 +236,7 @@ extension ServeApplicationExtension on FutureOr<Application> {
       return await applicationOrFuture;
     }
 
-    return applicationFactory.serve(
+    return await applicationFactory.serve(
       address,
       port,
       securityContextFactory: securityContextFactory,
