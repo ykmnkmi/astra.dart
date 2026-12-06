@@ -1,10 +1,10 @@
 name: astra_repo
 description: Astra GitHub repository.
-version: 1.0.0+6
+version: 1.0.0+7
 publish_to: none
 
 environment:
-  sdk: ">=3.11.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 dev_dependencies:
   lints: ^6.1.0
